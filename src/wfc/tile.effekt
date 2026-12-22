@@ -96,16 +96,3 @@ def show(dir: Direction): String = dir match {
   case Direction::Down() => "DOWN"
   case Direction::Left() => "LEFT"
 }
-
-effect Break[T](value: T): Nothing
-
-def valueBoundary[T] { f: => T / Break[T] } at {}: T = {
-  try {
-    f()
-  } with Break[T] { value => 
-    value
-  }
-}
-
-
-

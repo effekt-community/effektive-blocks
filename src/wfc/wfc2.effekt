@@ -153,11 +153,11 @@ def wfcStateGrid(tileset: TileSet, size: Int): StateGrid = {
 }
 
 /// check if the grid is fully collapsed (i.e. each cell has exactly one tile)
-def isCollapsed(self: StateGrid): Bool = valueBoundary {
+def isCollapsed(self: StateGrid): Bool = catch {
   self.foreachCell { coords => 
     val tiles = self.tilesAt(coords)
     if (tiles.size != 1) {
-      do Break(false)
+      do throw(false)
     }
   }
   true

@@ -32,12 +32,12 @@ def updated(self: WFC::Grid, x: Int, y: Int, tile: Tile): WFC::Grid = {
     }
   }
 
-def canInsert(self: WFC::Grid, x: Int, y: Int, tile: Tile): Bool = valueBoundary[Bool] {
+def canInsert(self: WFC::Grid, x: Int, y: Int, tile: Tile): Bool = catch[Bool] {
   Direction::VALUES.foreach { (dir) =>
     if (openTileAt(self, x + dir.dx, y + dir.dy) is Some(target)) {
       val canAdd = canConnectTo(tile, target, dir)
       if (not(canAdd)) {
-        do Break(false)
+        do throw(false)
       }
     }
   }
@@ -58,11 +58,11 @@ def openTileAt(self: WFC::Grid, x: Int, y: Int): Option[Tile] = {
   }
 }
 
-def findOpen(self: WFC::Grid): Option[(Int, Int)] = valueBoundary[Option[(Int, Int)]] {
+def findOpen(self: WFC::Grid): Option[(Int, Int)] = catch[Option[(Int, Int)]] {
   self.foreachIndex { (x, column) =>
     column.foreachIndex { (y, value) =>
       if (value is WFC::Cell::open()) {
-        do Break(Some((x, y)))
+        do throw(Some((x, y)))
       }
     }
   }
@@ -115,10 +115,10 @@ def findSolution(initial: WFC::Grid, tileset: TileSet): Option[WFC::Grid] = {
     def fail() = None()
     def pickTile() = {
       val order = shuffled(tiles)
-      valueBoundary[Option[WFC::Grid]] {
+      catch[Option[WFC::Grid]] {
         array::foreach(order) { tile =>
           resume(tile) match {
-            case Some(solution) => do Break(Some(solution))
+            case Some(solution) => do throw(Some(solution))
             case None() => ()
           }
         }

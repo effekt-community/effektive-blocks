@@ -65,23 +65,23 @@ def allowConnectionOnColor(a: Color, b: Color): Bool = {
   a == b
 }
 
-def canConnectY(source: Image, toTest: Image) at {io}: Bool = valueBoundary[Bool] {
+def canConnectY(source: Image, toTest: Image) at {io}: Bool = catch[Bool] {
   each(0, source.width) { x => 
     val sourceColor = source.colorAt(x, 0)
     var testColor = toTest.colorAt(x, toTest.height - 1)
     if (not(allowConnectionOnColor(sourceColor, testColor))) {
-      do Break(false)
+      do throw(false)
     }
   }
   true
 }
 
-def canConnectX(source: Image, toTest: Image) at {io}: Bool = valueBoundary[Bool] {
+def canConnectX(source: Image, toTest: Image) at {io}: Bool = catch[Bool] {
   each(0, source.height) { y => 
     val sourceColor = source.colorAt(0, y)
     var testColor = toTest.colorAt(toTest.width - 1, y)
     if (not(allowConnectionOnColor(sourceColor, testColor))) {
-        do Break(false)
+        do throw(false)
     }
   }
   true
